@@ -6,6 +6,7 @@ import AlertSnackbar from "@/app/components/AlertSnackbar";
 import Alert from "@mui/material/Alert";
 import FlowStepper from "@/app/components/FlowStepper";
 import { fetchWithAuth } from "@/utils/fetchWithAuth";
+import { recordFinalDemoSummary } from "@/utils/demoSummary";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
@@ -107,6 +108,8 @@ export default function AssignmentNotification({
           setAlertSeverity("success");
           setAlertMessage("メール送信が完了しました");
           if (demoMode === "guided") {
+            // STEP 6 の「デモのまとめ」で使う集計を残す（失敗してもデモは止めない）
+            recordFinalDemoSummary(classLength, parentLength).catch(() => {});
             setShowSubmittedDialog(true);
           }
           //ここに案内を呼ぶ形にすれば確認画面へ飛ぶことができる
