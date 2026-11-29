@@ -41,6 +41,14 @@ const ButtonName = ({ children }: { children: React.ReactNode }) => (
     「{children}」
   </Box>
 );
+const Marker = ({ children }: { children: React.ReactNode }) => (
+  <Box
+    component="span"
+    sx={{ background: "linear-gradient(transparent 50%, #ffee58 30%)" }}
+  >
+    {children}
+  </Box>
+);
 
 export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
   teacher_unavailability: {
@@ -51,7 +59,14 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     color: "primary.main",
     backgroundColor: "#e3ecf7",
     heading: "まずは「担任の先生」として操作します",
-    purpose: "光っている枠は、出張で面談できない日時の想定です。",
+
+    purpose: (
+      <>
+        出張で面談できない日時を登録します。
+        {"\n"}
+        面談を自動で組むとき、<Marker>この日時は避けられます</Marker>。
+      </>
+    ),
     steps: [
       <>
         ① 光っている<ButtonName>× 面談できない</ButtonName>を押す
@@ -85,6 +100,12 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     color: "#d18a94",
     backgroundColor: "#f8e8e9",
     heading: "次は「保護者」として操作します",
+    purpose: (
+      <>
+        来校できる日時を提出します。{"\n"}
+        <Marker>選べない枠は、STEP 1で担任が登録した日時です。</Marker>
+      </>
+    ),
     steps: [
       <>
         ① <ButtonName>すべて可能</ButtonName>を押して、1日分まとめて選ぶ
@@ -102,8 +123,16 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     chip: "完了",
     showIdentity: false,
     color: "#d18a94",
-    heading: "来校できる日時の提出が完了しました。",
-    purpose: "次は教頭先生が、面談日時を自動で割り当てます。",
+    backgroundColor: "#f8e8e9",
+    heading: "来校できる日時の提出が完了しました",
+    purpose: (
+      <>
+        担任の都合と保護者の希望がそろいました。{"\n"}
+        次は教頭先生が、
+        <Marker>学校全体の日程を自動で組みます</Marker>。
+      </>
+    ),
+
     steps: [],
     buttonLabel: "次へ：教頭先生の画面",
     buttonCancel: "閉じる",
@@ -119,11 +148,16 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     color: "success.main",
     backgroundColor: "#e6f2e9",
     heading: "次は「教頭先生」として操作します",
+    purpose: (
+      <>
+        手作業で6時間以上かかる全校の調整を、<Marker>約5秒で組みます</Marker>。
+      </>
+    ),
     steps: [
       <>
         ① 画面の右にある<ButtonName>▶ 割り当てを実行する</ButtonName>を押す
       </>,
-      <>② 「兄弟の連続面談」で、兄弟が続けて組まれたか確認する</>,
+      <>② 割り当て結果（割り当て済み・未割り当て）を確認する</>,
     ],
     buttonLabel: "やってみる",
   },
@@ -133,7 +167,6 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     showIdentity: false,
     color: "success.main",
     heading: "自動割り当てが完了しました。",
-    purpose: "次は担任の先生が、面談表を確認・調整します。",
     steps: ["条件に合う枠がなかった児童は、次の画面で手動で割り当てます。"],
     buttonLabel: "次へ：担任の先生の画面",
     buttonCancel: "閉じる",
@@ -148,8 +181,12 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     color: "primary.main",
     backgroundColor: "#e3ecf7",
     heading: "再び「担任の先生」として操作します",
-    purpose:
-      "選択中の児童は、電話で相談して同じ日の別の時間に決まった想定です。",
+    purpose: (
+      <>
+        STEP 3で<Marker>自動で入らなかった児童</Marker>
+        を、担任が手で割り当てます。
+      </>
+    ),
     steps: [
       <>① 光っている枠のどれかを押して、選択中の児童を割り当てる</>,
       <>
@@ -184,7 +221,12 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     color: "success.main",
     backgroundColor: "#e6f2e9",
     heading: "再び「教頭先生」として操作します",
-    purpose: "どのクラスも面談表の確認が終わった想定です。",
+    purpose: (
+      <>
+        担任の調整が終わり、全クラスの面談日程が決まりました。{"\n"}
+        <Marker>全家庭にまとめて</Marker>、決まった日時を知らせます。
+      </>
+    ),
     steps: [
       <>
         ① 画面右の<ButtonName>▶ 保護者に送信する</ButtonName>
@@ -199,8 +241,13 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     chip: "完了",
     color: "success.main",
     showIdentity: false,
-    heading: "通知の操作が完了しました",
-    purpose: "次は保護者が、決まった面談日時を確認します。",
+    backgroundColor: "#e6f2e9",
+    heading: "全家庭に面談日時を送信しました",
+    purpose: (
+      <>
+        次は<Marker>STEP 2の保護者</Marker>が、決まった面談日時を確認します。
+      </>
+    ),
     buttonLabel: "次へ：保護者の画面",
     buttonCancel: "閉じる",
     buttonUrl: "/my_schedule",
@@ -214,11 +261,18 @@ export const demoPageContent: Record<DemoPage, DemoGuideContent> = {
     identityLabel: "保護者",
     color: "#d18a94",
     heading: "最後に「保護者」として確認します",
-
+    purpose: (
+      <>
+        STEP 2で提出した希望の中から、面談日時が決まりました。
+        {"\n"}
+        先生と保護者は<Marker>入力するだけ</Marker>
+        で、学校全体の調整が終わりました。
+      </>
+    ),
     steps: [
       <>① 2人のお子さんの面談が、同じ日の続く時間になっているか確認する</>,
     ],
-    note: "※「カレンダーに追加」で、自分のカレンダーにも登録できます\n※これでデモは終わりです。お試しいただきありがとうございました。",
+    note: "※これでデモは終わりです。お試しいただきありがとうございました。",
     buttonLabel: "確認する",
   },
   // 保護者がまだ日時を提出していない

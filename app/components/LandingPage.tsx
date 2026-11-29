@@ -16,7 +16,6 @@ import {
   CheckCircle as CheckCircleIcon,
   PictureAsPdf as PictureAsPdfIcon,
   Mail as MailIcon,
-  PlayCircle as PlayCircleIcon,
   TouchApp as TouchAppIcon,
 } from "@mui/icons-material";
 
@@ -30,6 +29,7 @@ import {
   prepareGuestDemo,
 } from "@/utils/demoLogin";
 import { DemoMovieButton } from "@/app/components/demoMovieButton";
+import DemoIntroModal from "@/app/components/lp/DemoIntroModal";
 
 // セクションの枠の共通設定（全セクションで余白と角の丸みを揃える）
 // state を使わない固定値なので、コンポーネントの外に置く
@@ -50,7 +50,7 @@ export default function LandingPage() {
   const [alertSeverity, setAlertSeverity] = useState<"success" | "error">(
     "success",
   );
-
+  const [isOpenDemoStart, setIsOpenDemoStart] = useState(false);
   const handleSubmit = async (
     loginEmail: string, // 1つ目に渡された値を、この名前で使う（文字列）
     loginPassword: string, // ２つ目に渡された値を、この名前で使う（文字列）
@@ -313,14 +313,7 @@ export default function LandingPage() {
         minWidth: { xs: 0, md: 400 },
       }}
       onClick={() => {
-        handleSubmit(
-          "aoki@example.com",
-          "password",
-          "/teacher_unavailabilities",
-          true,
-          "guided",
-          "demo-start",
-        );
+        setIsOpenDemoStart(true);
       }}
     >
       {isLoading === "demo-start"
@@ -337,6 +330,20 @@ export default function LandingPage() {
           severity={alertSeverity}
           message={alertMessage}
           onClose={() => setAlertOpen(false)}
+        />
+        <DemoIntroModal
+          open={isOpenDemoStart}
+          onClose={() => setIsOpenDemoStart(false)}
+          onStart={() =>
+            handleSubmit(
+              DEMO_ACCOUNTS.teacher.email,
+              DEMO_ACCOUNTS.teacher.password,
+              undefined,
+              true,
+              "guided",
+              "teacher",
+            )
+          }
         />
         {/* ヒーロー（枠がないので sectionSx は使わない） */}
         <Box
