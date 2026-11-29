@@ -23,12 +23,10 @@ import {
 import Stepper from "@mui/material/Stepper";
 import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
-import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import GuideHelp from "@/app/components/GuideHelp";
+import DemoResultCard from "@/app/components/DemoResultCard";
 import { useDemoMode } from "@/utils/useDemoMode";
-import { endTour } from "@/utils/startTour";
-import { highlightSx } from "@/app/highlight";
 import useMediaQuery from "@mui/material/useMediaQuery";
 
 type Assignment = {
@@ -349,54 +347,7 @@ export default function MySchedulePage() {
             </CardContent>
           </Card>
         ))}
-        {isConfirmed && demoMode === "guided" && (
-          <Card
-            id="tour-parent-my-schedule-finish"
-            sx={{
-              p: 2,
-              flex: 1,
-              borderRadius: 3,
-              boxShadow: 3,
-              backgroundColor: "#e8f5ee",
-              mt: 4,
-              mb: 4,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-              <Box sx={{ display: "flex", gap: 2 }}>
-                <Typography variant="h5">STEP 6 / 6</Typography>
-              </Box>
-              <Typography variant="h6" sx={{ fontWeight: "bold", mb: 1 }}>
-                デモはここまでです
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                保護者には、このような内容がメールでも届きます。
-              </Typography>
-              <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", mt: 2 }}>
-                <Button
-                  onClick={() => endTour()}
-                  sx={{ p: 2, fontWeight: "bold", fontSize: 14 }}
-                  variant="outlined"
-                  component={Link}
-                  href="/"
-                >
-                  トップページへ戻る
-                </Button>
-                <Button
-                  onClick={() => endTour()}
-                  variant="contained"
-                  color="success"
-                  sx={[{ p: 2, fontWeight: "bold", fontSize: 14 }, highlightSx]}
-                  component={Link}
-                  href="/#output"
-                  endIcon={<ArrowForwardIcon />}
-                >
-                  出力例（PDF・メール）を見る
-                </Button>
-              </Box>
-            </Box>
-          </Card>
-        )}
+        {isConfirmed && demoMode === "guided" && <DemoResultCard />}
       </Box>
     </Container>
   );

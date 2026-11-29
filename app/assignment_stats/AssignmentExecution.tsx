@@ -12,6 +12,7 @@ import AlertSnackbar from "@/app/components/AlertSnackbar";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import "dayjs/locale/ja";
 import { fetchWithAuth } from "@/utils/fetchWithAuth";
+import { saveDemoSummary } from "@/utils/demoSummary";
 import DonutLargeIcon from "@mui/icons-material/DonutLarge";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import PersonSearchIcon from "@mui/icons-material/PersonSearch";
@@ -107,10 +108,12 @@ export default function AssignmentExecution({
     setTotalCount(stateData.total_count);
     setUnassignedChildren(stateData.unassigned_children);
     setSiblingAssignment(stateData.siblings_stats);
+    return stateData;
   };
   // 割り当てボタンを押した時、schedulesにAPIを送る
   const handleClick = async () => {
     setIsAssigning(true);
+    const startedAt = performance.now();
     const res = await fetchWithAuth(
       `${process.env.NEXT_PUBLIC_API_URL}/api/v1/schedules/${scheduleId}`,
       {
@@ -121,8 +124,17 @@ export default function AssignmentExecution({
       },
     );
     const data = await res.json();
-    await fetchAssignmentStats();
+    const autoSeconds = (performance.now() - startedAt) / 1000;
+    const stats = await fetchAssignmentStats();
     setIsAssigning(false);
+    // デモの最後（STEP 6）で「自動で何人決まったか」を見せるために残す
+    if (res.ok && demoMode === "guided") {
+      saveDemoSummary({
+        totalChildren: stats.total_count,
+        autoAssigned: stats.assign_count,
+        autoSeconds,
+      });
+    }
 
     if (res.ok === true && data.unassigned_children.length === 0) {
       setAlertDuration(4000);

@@ -1,4 +1,5 @@
 import { fetchWithAuth } from "@/utils/fetchWithAuth";
+import { clearDemoSummary } from "@/utils/demoSummary";
 
 export type RedirectMap = {
   teacher: string;
@@ -43,6 +44,8 @@ export const resetDemo = async () => {
   Object.keys(sessionStorage)
     .filter((key) => key.startsWith("demo-guide-seen:"))
     .forEach((key) => sessionStorage.removeItem(key));
+  // 前回の体験の集計が STEP 6 に出ないよう消す
+  clearDemoSummary();
 };
 //ログイン時に割り当て実行する
 export const prepareGuestDemo = async () => {

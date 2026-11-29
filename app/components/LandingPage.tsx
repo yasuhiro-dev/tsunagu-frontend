@@ -334,6 +334,7 @@ export default function LandingPage() {
         <DemoIntroModal
           open={isOpenDemoStart}
           onClose={() => setIsOpenDemoStart(false)}
+          loading={isLoading === "teacher"}
           onStart={() =>
             handleSubmit(
               DEMO_ACCOUNTS.teacher.email,
