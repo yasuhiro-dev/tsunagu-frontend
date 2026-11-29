@@ -428,19 +428,14 @@ export default function DemoGuide({
           </Box>
         )}
         {content.purpose && (
-          <Typography sx={{ whiteSpace: "pre-line" }}>
-            {content.purpose}
-          </Typography>
+          <Box sx={{ bgcolor: "grey.200", borderRadius: 2, p: 2 }}>
+            <Typography sx={{ whiteSpace: "pre-line" }}>
+              {content.purpose}
+            </Typography>
+          </Box>
         )}
-
         {content.steps && content.steps.length > 0 && (
-          <Box
-            sx={{
-              bgcolor: "grey.200",
-              borderRadius: 2,
-              p: 2,
-            }}
-          >
+          <Box sx={{ p: 2 }}>
             <Chip
               label="やること"
               sx={{
@@ -457,13 +452,14 @@ export default function DemoGuide({
             ))}
           </Box>
         )}
-
-        <Typography
-          variant="body2"
-          sx={{ color: "text.secondary", whiteSpace: "pre-line" }}
-        >
-          {content.note}
-        </Typography>
+        {content.note && (
+          <Typography
+            variant="body2"
+            sx={{ color: "text.secondary", whiteSpace: "pre-line", px: 2 }}
+          >
+            {content.note}
+          </Typography>
+        )}
       </DialogContent>
       {/* スマホでボタンが2つ並ばない時は折り返す */}
       <Box
