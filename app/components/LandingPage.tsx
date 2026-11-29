@@ -382,9 +382,9 @@ export default function LandingPage() {
                   fontWeight: 700,
                 }}
               >
-                保護者面談の日程調整を
+                学校全体の面談日程を、
                 <br />
-                先生の代わりに自動で
+                自動で調整。
               </Typography>
             </Box>
 
@@ -393,12 +393,12 @@ export default function LandingPage() {
                 sx={{
                   color: "text.secondary",
                   lineHeight: 1.5,
-                  fontSize: { xs: "11px", sm: "11px", md: "18px" },
+                  fontSize: { xs: "11px", sm: "11px", md: "17px" },
                 }}
               >
-                保護者の希望を集めて、面談表を自動で作成
+                先生の都合と保護者の希望をもとに、面談表を作成します。
                 <br />
-                兄弟や支援学級の児童がいる家庭も、同じ日にまとめます
+                兄弟や支援学級の児童など、家庭ごとの条件も考慮します。
               </Typography>
             </Box>
           </Box>
@@ -408,11 +408,22 @@ export default function LandingPage() {
             <Image
               src="/images/LP-top.webp"
               alt="兄弟がいる家庭をまとめるイメージ"
-              width={1400}
-              height={600}
+              width={1500}
+              height={887}
               priority
-              style={{ width: "100%", height: 220 }}
+              style={{ width: "100%", height: "auto" }}
             />
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+                textAlign: "center",
+                display: "block",
+                mt: 1,
+              }}
+            >
+              ※ 勤務校での経験に基づく概算（1クラスあたり30分以上 × 全クラス）
+            </Typography>
           </Box>
         </Box>
 
